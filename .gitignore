@@ -1,0 +1,33 @@
+# Credentials — never commit
+.env
+
+# Personal LaunchAgent (has hardcoded local paths) — use com.claudepulse.plist instead
+launchagent/com.justingrima.claudepulse.plist
+
+# Database
+data/pulse.db
+~/.claude/pulse/
+
+# Generated outputs
+data/digests/
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Logs
+*.log
+logs/

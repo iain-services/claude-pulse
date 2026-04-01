@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.claudepulse</string>
+
+    <!-- EDIT THESE PATHS before installing -->
+    <key>ProgramArguments</key>
+    <array>
+        <!-- Path to Python in your venv -->
+        <string>/Users/YOUR_USERNAME/YOUR_VENV_PATH/.venv/bin/python</string>
+        <!-- Path to Claude Pulse run.py -->
+        <string>/Users/YOUR_USERNAME/projects/Claude Pulse/run.py</string>
+    </array>
+
+    <key>WorkingDirectory</key>
+    <string>/Users/YOUR_USERNAME/projects/Claude Pulse</string>
+
+    <!-- Every Monday at 7:00am -->
+    <key>StartCalendarInterval</key>
+    <dict>
+        <key>Weekday</key>
+        <integer>1</integer>
+        <key>Hour</key>
+        <integer>7</integer>
+        <key>Minute</key>
+        <integer>0</integer>
+    </dict>
+
+    <!-- Log paths — edit YOUR_USERNAME -->
+    <key>StandardOutPath</key>
+    <string>/Users/YOUR_USERNAME/.claude/pulse/logs/launchagent.log</string>
+
+    <key>StandardErrorPath</key>
+    <string>/Users/YOUR_USERNAME/.claude/pulse/logs/launchagent_err.log</string>
+
+    <key>EnvironmentVariables</key>
+    <dict>
+        <key>PATH</key>
+        <string>/usr/local/bin:/usr/bin:/bin</string>
+    </dict>
+
+    <key>RunAtLoad</key>
+    <false/>
+</dict>
+</plist>
