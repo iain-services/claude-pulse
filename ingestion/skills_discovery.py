@@ -105,7 +105,7 @@ def ingest(source: dict) -> int:
                 content = f"{desc} | Topics: {', '.join(topics)}" if topics else desc
 
                 cat   = "skill_discovered"
-                rel   = score(source["weight"], cat)
+                rel   = score(source["weight"], cat, stars=stars)
                 added = upsert_item(source_name, repo_id, title, url, content[:500], pushed_at, cat, rel)
                 if added:
                     new += 1

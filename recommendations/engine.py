@@ -14,6 +14,7 @@ Change types:
   informational     — no action needed, worth knowing
 """
 import logging
+import re
 from data.db import insert_recommendation, get_pending_recommendations
 
 logger = logging.getLogger(__name__)
@@ -240,15 +241,37 @@ def _gen_claude_md_best_practice(item: dict, snapshot: dict) -> list[dict]:
 
 
 def _gen_skill_discovered(item: dict, snapshot: dict) -> list[dict]:
-    """New Claude Code skill/plugin discovered on GitHub."""
-    all_md = snapshot.get("all_claude_md_text", "").lower()
+    """
+    New Claude Code skill/plugin discovered on GitHub.
+
+    A skill is "high-signal" (auto-actionable) when it BOTH trends across multiple
+    sources AND has substantial GitHub traction. Without both signals, it stays
+    informational so noisy single-source discoveries don't clutter the action list.
+    """
     title = item.get("title", "")
-    # Extract skill name (repo name)
-    skill_name = title.split("/")[-1] if "/" in title else title
+    # Extract skill name (repo name) — strip trailing "(12345★)" if present
+    repo_part = title.split(" ")[0] if " " in title else title
+    skill_name = repo_part.split("/")[-1] if "/" in repo_part else repo_part
+
+    # Extract star count from title (format: "owner/repo (12345★)")
+    stars = 0
+    m = re.search(r"\((\d+)★\)", title)
+    if m:
+        stars = int(m.group(1))
+
+    is_trending = bool(item.get("trending", 0))
+    high_signal = is_trending and stars >= 5000
+
+    if high_signal:
+        summary = f"⭐ Trending high-signal skill ({stars:,}★, multi-source): {title}"
+        change_type = "install_update"
+    else:
+        summary = f"New Claude Code skill available: {title}"
+        change_type = "informational"
 
     return [{
-        "summary":      f"New Claude Code skill available: {title}",
-        "change_type":  "informational",
+        "summary":      summary,
+        "change_type":  change_type,
         "proposal_text": (
             f"New skill repo: {item.get('url', '')}\n"
             f"Description: {item.get('content_text', '')[:200]}\n\n"
